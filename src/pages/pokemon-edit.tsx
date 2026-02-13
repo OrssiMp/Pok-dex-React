@@ -12,14 +12,8 @@ const PokemonEdit: FunctionComponent = () => {
     const { id } = useParams<Params>()
     // const [pokemon,setPokemon]=useState<Pokemon[]>([])
     useEffect(() => {
-        POKEMONS.forEach(pokemon => {
-            const pokemonFound = POKEMONS.find((p) => Number(p.id) === Number(id))
-            console.log(typeof id, pokemonFound.name);
-            setPokemon(pokemonFound)
-        })
-
-
-
+        const pokemonFound = POKEMONS.find((p) => Number(p.id) === Number(id))
+        setPokemon(pokemonFound)
     }, [id]);
 
     return (
