@@ -1,0 +1,48 @@
+  <article key={p.id} className="pokemon-card relative">
+              <span
+                className="pokemon-index-badge">
+                #{index + 1}
+              </span>
+
+              <div className="pokemon-content">
+                <div className="pokemon-info">
+                  <h2 className="pokemon-name">
+                    {p.name} <span className="pokemon-id">#{p.id}</span>
+                  </h2>
+
+                  <div className="pokemon-stats">
+                    <span className="pokemon-stat">
+                      <span className="label">PV</span>
+                      <span className="value">{p.hp}</span>
+                    </span>
+                    <span className="pokemon-stat">
+                      <span className="label">CP</span>
+                      <span className="value">{p.cp}</span>
+                    </span>
+                  </div>
+
+                  <div className="pokemon-types">
+                    {p.types.map((type) => (
+                      <span
+                        key={type}
+                        className={`pokemon-type ${getTypeColorClass(type)}`}
+                      >
+                        {type}
+                      </span>
+                    ))}
+                  </div>
+
+                  <p className="pokemon-created">
+                    Créé le <span>{formatDate(p.created)}</span>
+                  </p>
+                </div>
+
+                <div className="pokemon-right">
+                  <img
+                    src={p.picture}
+                    alt={p.name}
+                    className="pokemon-image"
+                  />
+                </div>
+              </div>
+            </article>
