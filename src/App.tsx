@@ -13,6 +13,7 @@ import { BrowserRouter as Router, Route, Routes as Switch, Link } from "react-ro
 import PokemonDetail from "./pages/pokemon-detail";
 import PageNotFound from "./pages/404";
 import PokemonEdit from "./pages/pokemon-edit";
+import Nav from "./pages/nav"
 // import POKEMONS from "./models/mock-pokemon";
 // import PokemonDetail from "./pages/pokemon-detail";
 
@@ -30,14 +31,7 @@ import PokemonEdit from "./pages/pokemon-edit";
 const App: FunctionComponent = () => {
   return (
     <Router>
-      <div>
-        <nav className="flex ">
-          <Link to="/">Home</Link>
-          {/* {POKEMONS.map(p => (
-            <Link to={"pokemons/"+p.id} className="flex gap- bg-red-500 w-full">pok-{p.name}</Link>
-          ))} */}
-        </nav>
-      </div>
+  <Nav/>
       {/**
        * routage 
        * @example
@@ -50,7 +44,7 @@ const App: FunctionComponent = () => {
         </BrowserRoutes>
 
        */}
-      <Switch>
+      <Switch >
         <Route path="/" element={<PokemonList />} />
         <Route path="/pokemons/:id" element={<PokemonDetail />} />
         <Route path="/pokemons/edit/:id" element={<PokemonEdit/>}/>
