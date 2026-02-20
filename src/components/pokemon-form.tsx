@@ -162,9 +162,9 @@ type Form = {
   types: Field; // Correction de la faute de frappe "Filed"
 };
 const PokemonForm: FunctionComponent<Props> = ({ pokemon }) => {
-    const types: string[] = [
-        "Plante",
-        "Feu",
+  const types: string[] = [
+    "Plante",
+    "Feu",
     "Eau",
     "Insecte",
     "Normal",
@@ -175,7 +175,7 @@ const PokemonForm: FunctionComponent<Props> = ({ pokemon }) => {
     "Combat",
     "Psy",
   ];
-  const navigate=useNavigate()
+  const navigate = useNavigate();
 
   const [form, setForm] = useState<Form>({
     name: { value: pokemon.name, isValid: true },
@@ -218,15 +218,52 @@ const PokemonForm: FunctionComponent<Props> = ({ pokemon }) => {
 
     setForm({ ...form, types: newField });
   };
-const handleSubmit=(e:React.FormEvent<HTMLFormElement>)=>{
-    e.preventDefault()
+  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
     console.log(form);
-   
-    navigate(`/pokemons/${pokemon.id}`)
-    
-}
+
+    navigate(`/pokemons/${pokemon.id}`);
+  };
+  const validateForm = () => {
+    const newForm: Form = { ...form };
+
+    // Validator Name: 1 à 25 caractères
+    if (!/^[a-zA-Zàéè ]{1,25}$/.test(form.name.value)) {
+      const error = "Le nom du pokémon est requis (1-25).";
+      newForm.name = { ...newForm.name, error, isValid: false };
+    } else {
+      newForm.name = { ...newForm.name, error: "", isValid: true };
+    }
+
+    // Validator HP: 0 à 99
+    if (
+      !/^[0-9]{1,2}$/.test(form.hp.value) ||
+      form.hp.value < 0 ||
+      form.hp.value > 99
+    ) {
+      const error = "Les points de vie doivent être compris entre 0 et 99.";
+      newForm.hp = { ...newForm.hp, error, isValid: false };
+    } else {
+      newForm.hp = { ...newForm.hp, error: "", isValid: true };
+    }
+
+    // Validator CP: 0 à 99
+    if (
+      !/^[0-9]{1,2}$/.test(form.cp.value) ||
+      form.cp.value < 0 ||
+      form.cp.value > 99
+    ) {
+      const error = "Les dégâts doivent être compris entre 0 et 99.";
+      newForm.cp = { ...newForm.cp, error, isValid: false };
+    } else {
+      newForm.cp = { ...newForm.cp, error: "", isValid: true };
+    }
+
+    setForm(newForm);
+    return Object.values(newForm).every((field) => field.isValid);
+  };
   return (
-    <form onSubmit={e=>handleSubmit(e)}>
+    <form onSubmit={(e) => handleSubmit(e)}>
       <div className="row">
         <div className="col s12 m8 offset-m2">
           <div className="card hoverable">
